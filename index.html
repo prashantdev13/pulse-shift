@@ -1,0 +1,1057 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Shift — Adaptive Arcade</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060911;
+      color: #eef4ff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #game-wrap {
+      position: relative;
+      width: min(96vw, 1140px);
+      aspect-ratio: 16 / 10;
+      max-height: 92vh;
+      border: 1px solid rgba(110, 185, 255, 0.24);
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 35%, #111b33 0%, #090e1a 70%, #050810 100%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      font-size: 12px;
+      letter-spacing: 0.7px;
+    }
+
+    .pill {
+      background: rgba(10, 16, 30, 0.78);
+      border: 1px solid rgba(148, 184, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #9cb2d9;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill strong {
+      color: #ffffff;
+      font-weight: 700;
+      margin-left: 5px;
+    }
+
+    .pill.style-pill strong {
+      color: #5ce1e6;
+    }
+
+    .pill.combo-pill strong {
+      color: #fbbf24;
+    }
+
+    #controls-hud {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      background: rgba(18, 28, 52, 0.88);
+      color: #dce8ff;
+      border: 1px solid rgba(125, 185, 255, 0.28);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .hud-btn:hover {
+      background: rgba(32, 50, 90, 0.96);
+    }
+
+    #bars-hud {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      display: flex;
+      gap: 14px;
+      pointer-events: none;
+      font-size: 11px;
+      color: #b5c7e6;
+      letter-spacing: 0.6px;
+    }
+
+    .bar-box {
+      background: rgba(10, 16, 30, 0.78);
+      border: 1px solid rgba(148, 184, 255, 0.14);
+      padding: 6px 10px;
+      border-radius: 8px;
+      min-width: 148px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+
+    #focusFill {
+      background: linear-gradient(90deg, #38bdf8, #5ce1e6);
+    }
+
+    #dashFill {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    #overlay.visible {
+      display: flex;
+    }
+
+    .card {
+      width: min(500px, 100%);
+      text-align: center;
+      background: rgba(13, 20, 38, 0.96);
+      border: 1px solid rgba(125, 190, 255, 0.25);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: 2px;
+      color: #5ce1e6;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      color: #c2d2ed;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .skin-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .skin-btn {
+      background: rgba(22, 33, 60, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .skin-btn.active {
+      border-color: #5ce1e6;
+      color: #5ce1e6;
+      background: rgba(20, 50, 72, 0.9);
+    }
+
+    .skin-btn.locked {
+      opacity: 0.6;
+    }
+
+    #summaryBox {
+      background: rgba(20, 30, 54, 0.85);
+      border: 1px solid rgba(148, 184, 255, 0.16);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #dbeafe;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #playBtn {
+      background: linear-gradient(90deg, #38bdf8, #5ce1e6);
+      color: #05101d;
+      border: none;
+      padding: 12px 36px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    #playBtn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .keys-help {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #8ea5cc;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main id="game-wrap">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div id="hud">
+      <div class="pill">SCORE <strong id="scoreVal">0</strong></div>
+      <div class="pill combo-pill">COMBO <strong id="comboVal">x1.0</strong></div>
+      <div class="pill">ADAPT <strong id="adaptVal">1.0x</strong></div>
+      <div class="pill style-pill">AI READ <strong id="styleVal">BALANCED</strong></div>
+      <div class="pill">BEST <strong id="bestVal">0</strong></div>
+      <div id="controls-hud">
+        <button id="pauseBtn" class="hud-btn" type="button">PAUSE</button>
+        <button id="muteBtn" class="hud-btn" type="button">SFX: ON</button>
+      </div>
+    </div>
+
+    <div id="bars-hud">
+      <div class="bar-box">
+        <div class="bar-label"><span>FOCUS (SPACE / RMB)</span><span id="focusPct">100%</span></div>
+        <div class="bar-track"><div id="focusFill" class="bar-fill"></div></div>
+      </div>
+      <div class="bar-box">
+        <div class="bar-label"><span>DASH (SHIFT / LMB)</span><span id="dashPct">100%</span></div>
+        <div class="bar-track"><div id="dashFill" class="bar-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="overlay" class="visible">
+      <div class="card">
+        <h1 id="overlayTitle">PULSE SHIFT</h1>
+        <p id="overlayDesc" class="tagline">
+          Dodge waves, graze hazards for combo multipliers &amp; collect energy cells. The game adapts to how you play.
+        </p>
+
+        <div id="skinRow" class="skin-row"></div>
+        <div id="summaryBox" class="hidden"></div>
+
+        <button id="playBtn" type="button">PLAY NOW</button>
+        <div class="keys-help">
+          Move: <strong>WASD / Arrows / Mouse</strong> &nbsp;|&nbsp;
+          Dash: <strong>Shift / Click</strong> &nbsp;|&nbsp;
+          Slow Focus: <strong>Space / Right-Click</strong> &nbsp;|&nbsp;
+          Pause: <strong>P / Esc</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const scoreEl = document.getElementById("scoreVal");
+    const comboEl = document.getElementById("comboVal");
+    const adaptEl = document.getElementById("adaptVal");
+    const styleEl = document.getElementById("styleVal");
+    const bestEl = document.getElementById("bestVal");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const focusFill = document.getElementById("focusFill");
+    const dashFill = document.getElementById("dashFill");
+    const focusPct = document.getElementById("focusPct");
+    const dashPct = document.getElementById("dashPct");
+    const overlay = document.getElementById("overlay");
+    const overlayTitle = document.getElementById("overlayTitle");
+    const overlayDesc = document.getElementById("overlayDesc");
+    const skinRow = document.getElementById("skinRow");
+    const summaryBox = document.getElementById("summaryBox");
+    const playBtn = document.getElementById("playBtn");
+
+    // Web Audio Synthesizer (zero external asset weight)
+    let audioCtx = null;
+    let muted = false;
+
+    function sfx(freq, dur = 0.08, type = "sine", vol = 0.075, slideTo = null) {
+      if (muted) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+        }
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch (_) {}
+    }
+
+    // Persistent Progression & Skins
+    const SKINS = [
+      { id: "cyan", name: "ION CYAN", color: "#5ce1e6", trail: "#38bdf8", unlockBest: 0 },
+      { id: "amber", name: "SOLAR CORE", color: "#fde047", trail: "#f59e0b", unlockBest: 350 },
+      { id: "rose", name: "PULSE NOVA", color: "#fda4af", trail: "#fb7185", unlockBest: 800 },
+      { id: "emerald", name: "HYPER CELL", color: "#86efac", trail: "#22c55e", unlockBest: 1500 }
+    ];
+
+    let bestScore = Number(localStorage.getItem("ps_best_v2") || 0);
+    let selectedSkinId = localStorage.getItem("ps_skin_v2") || "cyan";
+    if (!SKINS.some(s => s.id === selectedSkinId && bestScore >= s.unlockBest)) {
+      selectedSkinId = "cyan";
+    }
+    bestEl.textContent = String(bestScore);
+
+    function getActiveSkin() {
+      return SKINS.find(s => s.id === selectedSkinId) || SKINS[0];
+    }
+
+    function renderSkins() {
+      skinRow.innerHTML = "";
+      SKINS.forEach(skin => {
+        const unlocked = bestScore >= skin.unlockBest;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "skin-btn" + (skin.id === selectedSkinId ? " active" : "") + (!unlocked ? " locked" : "");
+        btn.textContent = unlocked ? skin.name : `${skin.name} (${skin.unlockBest} PTS)`;
+        btn.disabled = !unlocked;
+        btn.addEventListener("click", () => {
+          if (!unlocked) return;
+          selectedSkinId = skin.id;
+          localStorage.setItem("ps_skin_v2", skin.id);
+          sfx(620, 0.07, "triangle", 0.07);
+          renderSkins();
+        });
+        skinRow.appendChild(btn);
+      });
+    }
+    renderSkins();
+
+    // Game & Adaptive AI State
+    let mode = "menu"; // "menu" | "playing" | "paused" | "gameover"
+    let score = 0;
+    let combo = 1.0;
+    let comboTimer = 0;
+    let adapt = 1.0;
+    let survival = 0;
+    let grazeCount = 0;
+    let cellsCount = 0;
+    let dashUses = 0;
+    let cornerTime = 0;
+    let moveDistance = 0;
+    let playerStyle = "BALANCED"; // "CAUTIOUS" | "AGGRESSIVE" | "BALANCED"
+
+    let focus = 100;
+    let focusOn = false;
+    let dashCharge = 100;
+    let dashTimer = 0;
+    let invulnTimer = 0;
+    let shakeTimer = 0;
+    let shakeMag = 0;
+    let hitstopTimer = 0;
+
+    const player = {
+      x: W * 0.24,
+      y: H * 0.5,
+      vx: 0,
+      vy: 0,
+      r: 14,
+      speed: 410,
+      targetX: null,
+      targetY: null,
+      trail: []
+    };
+
+    const keys = new Set();
+    let hazards = [];
+    let cells = [];
+    let particles = [];
+    let popups = [];
+    let stars = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.9 + Math.random() * 1.8,
+      sp: 18 + Math.random() * 42,
+      a: 0.14 + Math.random() * 0.35
+    }));
+
+    let hazardTimer = 0.45;
+    let cellTimer = 0.85;
+    let lastTs = 0;
+
+    function addPopup(x, y, text, color = "#fde047") {
+      popups.push({ x, y, text, color, life: 0.75, maxLife: 0.75 });
+    }
+
+    function burst(x, y, color, count = 12, speed = 160) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const mag = speed * (0.35 + Math.random() * 0.85);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * mag,
+          vy: Math.sin(ang) * mag,
+          r: 2 + Math.random() * 3,
+          color,
+          life: 0.35 + Math.random() * 0.25,
+          maxLife: 0.6
+        });
+      }
+    }
+
+    function resetRun() {
+      score = 0;
+      combo = 1.0;
+      comboTimer = 0;
+      adapt = 1.0;
+      survival = 0;
+      grazeCount = 0;
+      cellsCount = 0;
+      dashUses = 0;
+      cornerTime = 0;
+      moveDistance = 0;
+      playerStyle = "BALANCED";
+
+      focus = 100;
+      focusOn = false;
+      dashCharge = 100;
+      dashTimer = 0;
+      invulnTimer = 0.35;
+      shakeTimer = 0;
+      hitstopTimer = 0;
+
+      player.x = W * 0.24;
+      player.y = H * 0.5;
+      player.vx = 0;
+      player.vy = 0;
+      player.targetX = null;
+      player.targetY = null;
+      player.trail = [];
+
+      hazards = [];
+      cells = [];
+      particles = [];
+      popups = [];
+      hazardTimer = 0.35;
+      cellTimer = 0.75;
+
+      scoreEl.textContent = "0";
+      comboEl.textContent = "x1.0";
+      adaptEl.textContent = "1.0x";
+      styleEl.textContent = "BALANCED";
+      pauseBtn.textContent = "PAUSE";
+    }
+
+    function startRun() {
+      resetRun();
+      mode = "playing";
+      overlay.classList.remove("visible");
+      sfx(540, 0.11, "triangle", 0.085, 760);
+    }
+
+    function togglePause() {
+      if (mode === "playing") {
+        mode = "paused";
+        focusOn = false;
+        pauseBtn.textContent = "RESUME";
+        overlayTitle.textContent = "PAUSED";
+        overlayDesc.textContent = "Take a breather. Your current run and adaptive state are saved.";
+        summaryBox.classList.add("hidden");
+        playBtn.textContent = "RESUME";
+        overlay.classList.add("visible");
+      } else if (mode === "paused") {
+        mode = "playing";
+        pauseBtn.textContent = "PAUSE";
+        overlay.classList.remove("visible");
+      }
+    }
+
+    function finishRun() {
+      mode = "gameover";
+      focusOn = false;
+      dashTimer = 0;
+      hitstopTimer = 0.08;
+      shakeTimer = 0.28;
+      shakeMag = 9;
+      sfx(190, 0.28, "sawtooth", 0.1, 65);
+      burst(player.x, player.y, getActiveSkin().color, 24, 240);
+
+      const finalScore = Math.floor(score);
+      const prevBest = bestScore;
+      const isNewRecord = finalScore > prevBest;
+      if (isNewRecord) {
+        bestScore = finalScore;
+        localStorage.setItem("ps_best_v2", String(bestScore));
+        bestEl.textContent = String(bestScore);
+      }
+
+      renderSkins();
+      overlayTitle.textContent = isNewRecord ? "NEW RECORD!" : "RUN COMPLETE";
+      overlayDesc.textContent = isNewRecord
+        ? "You pushed past your best score and unlocked new progression milestones!"
+        : "One more run? The AI adapts to your playstyle every second.";
+
+      summaryBox.classList.remove("hidden");
+      summaryBox.innerHTML =
+        `Score: <strong>${finalScore}</strong> &nbsp;|&nbsp; Best: <strong>${bestScore}</strong><br>` +
+        `Playstyle Read: <strong>${playerStyle}</strong> &nbsp;|&nbsp; Peak Adapt: <strong>${adapt.toFixed(1)}x</strong><br>` +
+        `Graze Combos: <strong>${grazeCount}</strong> &nbsp;|&nbsp; Cells: <strong>${cellsCount}</strong> &nbsp;|&nbsp; Time: <strong>${survival.toFixed(1)}s</strong>`;
+
+      playBtn.textContent = "PLAY AGAIN";
+      overlay.classList.add("visible");
+    }
+
+    function triggerDash() {
+      if (mode !== "playing" || dashTimer > 0 || dashCharge < 35) return;
+      dashCharge -= 35;
+      dashTimer = 0.16;
+      invulnTimer = Math.max(invulnTimer, 0.22);
+      dashUses += 1;
+      shakeTimer = Math.max(shakeTimer, 0.08);
+      shakeMag = Math.max(shakeMag, 4);
+      sfx(340, 0.09, "square", 0.05, 880);
+      burst(player.x, player.y, getActiveSkin().trail, 10, 140);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (mode === "paused") togglePause();
+      else startRun();
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (mode === "playing" || mode === "paused") togglePause();
+    });
+
+    muteBtn.addEventListener("click", () => {
+      muted = !muted;
+      muteBtn.textContent = muted ? "SFX: OFF" : "SFX: ON";
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " ", "w", "a", "s", "d"].includes(k)) {
+        e.preventDefault();
+      }
+      if (k === "p" || k === "escape") {
+        if (mode === "playing" || mode === "paused") togglePause();
+        return;
+      }
+      if (k === "enter" && mode !== "playing" && mode !== "paused") {
+        startRun();
+        return;
+      }
+
+      keys.add(k);
+
+      if (k === "shift") triggerDash();
+      if (k === " " && mode === "playing" && focus >= 18) focusOn = true;
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const k = e.key.toLowerCase();
+      keys.delete(k);
+      if (k === " ") focusOn = false;
+    });
+
+    canvas.addEventListener("mousemove", (e) => {
+      if (mode !== "playing") return;
+      const rect = canvas.getBoundingClientRect();
+      player.targetX = ((e.clientX - rect.left) / rect.width) * W;
+      player.targetY = ((e.clientY - rect.top) / rect.height) * H;
+    });
+
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+    canvas.addEventListener("mousedown", (e) => {
+      if (mode !== "playing") return;
+      if (e.button === 0) triggerDash();
+      else if (e.button === 2 && focus >= 18) focusOn = true;
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (e.button === 2) focusOn = false;
+    });
+
+    function detectPlaystyle(dt) {
+      const nearWall =
+        player.x < 95 || player.x > W - 95 || player.y < 85 || player.y > H - 85;
+      if (nearWall) cornerTime += dt;
+
+      const avgSpeed = survival > 0.5 ? moveDistance / survival : 0;
+      if (cornerTime > survival * 0.42 && survival > 3) {
+        playerStyle = "CAUTIOUS";
+      } else if (avgSpeed > 250 || dashUses / Math.max(1, survival) > 0.35) {
+        playerStyle = "AGGRESSIVE";
+      } else {
+        playerStyle = "BALANCED";
+      }
+      styleEl.textContent = playerStyle;
+    }
+
+    function updateAdaptiveEngine(dt) {
+      detectPlaystyle(dt);
+
+      let styleBias = 0;
+      if (playerStyle === "AGGRESSIVE") styleBias = 0.16;
+      else if (playerStyle === "CAUTIOUS") styleBias = -0.06;
+
+      const desiredAdapt = Math.min(
+        2.85,
+        Math.max(
+          0.85,
+          1.0 +
+            survival * 0.032 +
+            cellsCount * 0.014 +
+            grazeCount * 0.02 +
+            styleBias -
+            (focusOn ? 0.14 : 0)
+        )
+      );
+
+      adapt += (desiredAdapt - adapt) * Math.min(1, dt * 2.1);
+    }
+
+    function spawnHazard() {
+      const roll = Math.random();
+      const waveChance = Math.min(0.45, Math.max(0, (adapt - 1.2) * 0.28));
+      const isWave = adapt > 1.25 && roll < waveChance;
+
+      // If player is cautious/hugging edges, occasionally place a targeted threat toward open center/lane
+      const targeted = playerStyle === "CAUTIOUS" && Math.random() < 0.35;
+      const h = isWave ? 34 : 24 + Math.random() * 44;
+      const w = isWave ? 26 : 20 + Math.random() * 18;
+      const y = targeted
+        ? Math.max(24, Math.min(H - h - 24, player.y - h * 0.5 + (Math.random() - 0.5) * 70))
+        : Math.max(16, Math.min(H - h - 16, Math.random() * (H - h)));
+
+      const speedBoost = playerStyle === "AGGRESSIVE" ? 1.12 : 1.0;
+      const vx = (235 + Math.random() * 95) * adapt * speedBoost;
+
+      hazards.push({
+        x: W + w + 10,
+        y,
+        w,
+        h,
+        vx,
+        baseY: y,
+        oscAmp: isWave ? 42 + Math.random() * 34 : 0,
+        oscFreq: isWave ? 3.1 + Math.random() * 2.2 : 0,
+        phase: Math.random() * Math.PI * 2,
+        grazed: false
+      });
+    }
+
+    function spawnCell() {
+      // Cautious players get tempting cells slightly further out; aggressive players get high-risk/high-reward paths
+      const risky = playerStyle === "CAUTIOUS" && Math.random() < 0.45;
+      const y = risky
+        ? 95 + Math.random() * (H - 190)
+        : 45 + Math.random() * (H - 90);
+
+      cells.push({
+        x: W + 20,
+        y,
+        r: 8.5,
+        vx: 195 * Math.max(0.9, adapt * 0.86),
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function update(dt) {
+      for (const s of stars) {
+        s.x -= s.sp * dt * (focusOn ? 0.45 : 1);
+        if (s.x < -5) {
+          s.x = W + 5;
+          s.y = Math.random() * H;
+        }
+      }
+
+      if (hitstopTimer > 0) {
+        hitstopTimer = Math.max(0, hitstopTimer - dt);
+        return;
+      }
+
+      if (shakeTimer > 0) {
+        shakeTimer = Math.max(0, shakeTimer - dt);
+      }
+
+      if (mode !== "playing") return;
+
+      survival += dt;
+      updateAdaptiveEngine(dt);
+
+      // Combo decay timer
+      if (combo > 1.0) {
+        comboTimer -= dt;
+        if (comboTimer <= 0) {
+          combo = Math.max(1.0, +(combo - 0.25).toFixed(1));
+          comboTimer = combo > 1.0 ? 2.2 : 0;
+        }
+      }
+
+      // Focus & Dash energy management
+      let worldScale = 1.0;
+      if (focusOn && focus > 0) {
+        worldScale = 0.5;
+        focus = Math.max(0, focus - 36 * dt);
+        if (focus === 0) focusOn = false;
+      } else {
+        focus = Math.min(100, focus + 12.5 * dt);
+      }
+
+      dashCharge = Math.min(100, dashCharge + 24 * dt);
+      if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
+
+      // Player movement
+      const prevX = player.x;
+      const prevY = player.y;
+
+      let ix = 0;
+      let iy = 0;
+      if (keys.has("a") || keys.has("arrowleft")) ix -= 1;
+      if (keys.has("d") || keys.has("arrowright")) ix += 1;
+      if (keys.has("w") || keys.has("arrowup")) iy -= 1;
+      if (keys.has("s") || keys.has("arrowdown")) iy += 1;
+
+      const dashMult = dashTimer > 0 ? 2.55 : 1.0;
+      if (dashTimer > 0) dashTimer = Math.max(0, dashTimer - dt);
+
+      if (ix !== 0 || iy !== 0) {
+        player.targetX = null;
+        player.targetY = null;
+        const mag = Math.hypot(ix, iy);
+        player.vx = (ix / mag) * player.speed * dashMult;
+        player.vy = (iy / mag) * player.speed * dashMult;
+        player.x += player.vx * dt;
+        player.y += player.vy * dt;
+      } else if (player.targetX !== null && player.targetY !== null) {
+        const dx = player.targetX - player.x;
+        const dy = player.targetY - player.y;
+        const dist = Math.hypot(dx, dy);
+        const step = player.speed * 1.18 * dashMult * dt;
+        if (dist > 2) {
+          player.vx = (dx / dist) * (step / Math.max(0.001, dt));
+          player.vy = (dy / dist) * (step / Math.max(0.001, dt));
+          player.x += (dx / dist) * Math.min(dist, step);
+          player.y += (dy / dist) * Math.min(dist, step);
+        }
+      }
+
+      player.x = Math.max(player.r + 8, Math.min(W - player.r - 8, player.x));
+      player.y = Math.max(player.r + 8, Math.min(H - player.r - 8, player.y));
+      moveDistance += Math.hypot(player.x - prevX, player.y - prevY);
+
+      player.trail.push({ x: player.x, y: player.y, life: 0.22 });
+      for (let i = player.trail.length - 1; i >= 0; i--) {
+        player.trail[i].life -= dt;
+        if (player.trail[i].life <= 0) player.trail.splice(i, 1);
+      }
+
+      // Spawners
+      hazardTimer -= dt * worldScale;
+      if (hazardTimer <= 0) {
+        spawnHazard();
+        const baseInterval = Math.max(0.28, (0.92 - (adapt - 1) * 0.26) / Math.sqrt(adapt));
+        hazardTimer = baseInterval;
+      }
+
+      cellTimer -= dt * worldScale;
+      if (cellTimer <= 0) {
+        spawnCell();
+        cellTimer = 1.25 + Math.random() * 0.85;
+      }
+
+      // Hazards & Graze/Near-Miss system
+      for (let i = hazards.length - 1; i >= 0; i--) {
+        const h = hazards[i];
+        h.x -= h.vx * dt * worldScale;
+        if (h.oscAmp > 0) {
+          h.phase += h.oscFreq * dt * worldScale;
+          h.y = Math.max(14, Math.min(H - h.h - 14, h.baseY + Math.sin(h.phase) * h.oscAmp));
+        }
+
+        const cx = Math.max(h.x, Math.min(player.x, h.x + h.w));
+        const cy = Math.max(h.y, Math.min(player.y, h.y + h.h));
+        const distSq = (player.x - cx) ** 2 + (player.y - cy) ** 2;
+
+        if (distSq < player.r * player.r) {
+          if (invulnTimer <= 0) {
+            finishRun();
+            return;
+          }
+        } else if (!h.grazed && h.x + h.w < player.x - player.r) {
+          const pad = 26;
+          const gx = Math.max(h.x - pad, Math.min(player.x, h.x + h.w + pad));
+          const gy = Math.max(h.y - pad, Math.min(player.y, h.y + h.h + pad));
+          if (Math.hypot(player.x - gx, player.y - gy) < player.r + 8) {
+            h.grazed = true;
+            grazeCount += 1;
+            combo = Math.min(5.0, +(combo + 0.2).toFixed(1));
+            comboTimer = 3.2;
+            focus = Math.min(100, focus + 9);
+            const pts = Math.round(30 * adapt * combo);
+            score += pts;
+            sfx(740 + Math.min(400, combo * 80), 0.065, "sine", 0.065);
+            addPopup(player.x, player.y - 16, `GRAZE +${pts}`, "#fde047");
+          }
+        }
+
+        if (h.x + h.w < -50) {
+          hazards.splice(i, 1);
+          score += 10 * adapt * combo;
+        }
+      }
+
+      // Energy cells
+      for (let i = cells.length - 1; i >= 0; i--) {
+        const c = cells[i];
+        c.x -= c.vx * dt * worldScale;
+        c.pulse += dt * 6;
+
+        if (Math.hypot(player.x - c.x, player.y - c.y) < player.r + c.r + 2) {
+          cells.splice(i, 1);
+          cellsCount += 1;
+          combo = Math.min(5.0, +(combo + 0.1).toFixed(1));
+          comboTimer = 3.0;
+          focus = Math.min(100, focus + 16);
+          dashCharge = Math.min(100, dashCharge + 14);
+          const pts = Math.round(45 * combo);
+          score += pts;
+          sfx(880, 0.09, "triangle", 0.075, 1180);
+          burst(c.x, c.y, "#4ade80", 9, 120);
+          addPopup(c.x, c.y - 12, `+${pts}`, "#4ade80");
+          continue;
+        }
+
+        if (c.x < -25) cells.splice(i, 1);
+      }
+
+      // Particles & floating popups
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const u = popups[i];
+        u.y -= 32 * dt;
+        u.life -= dt;
+        if (u.life <= 0) popups.splice(i, 1);
+      }
+
+      score += dt * 14 * adapt * combo;
+      scoreEl.textContent = String(Math.floor(score));
+      comboEl.textContent = `x${combo.toFixed(1)}`;
+      adaptEl.textContent = `${adapt.toFixed(1)}x`;
+
+      focusFill.style.width = `${focus}%`;
+      dashFill.style.width = `${dashCharge}%`;
+      focusPct.textContent = `${Math.round(focus)}%`;
+      dashPct.textContent = `${Math.round(dashCharge)}%`;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+
+      if (shakeTimer > 0) {
+        const sx = (Math.random() - 0.5) * shakeMag * 2;
+        const sy = (Math.random() - 0.5) * shakeMag * 2;
+        ctx.translate(sx, sy);
+      }
+
+      // Subtle starfield
+      for (const s of stars) {
+        ctx.fillStyle = `rgba(170, 205, 255, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle reference grid
+      ctx.strokeStyle = "rgba(120, 175, 255, 0.045)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= W; x += 48) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= H; y += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      // Focus slow-mo tint
+      if (focusOn) {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Energy cells
+      for (const c of cells) {
+        const glowR = c.r + 4 + Math.sin(c.pulse) * 2;
+        ctx.fillStyle = "rgba(74, 222, 128, 0.2)";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#4ade80";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Hazards
+      for (const h of hazards) {
+        const isWave = h.oscAmp > 0;
+        ctx.fillStyle = isWave ? "#fb7185" : "#f97316";
+        ctx.beginPath();
+        ctx.roundRect(h.x, h.y, h.w, h.h, 6);
+        ctx.fill();
+
+        ctx.strokeStyle = isWave ? "rgba(255, 228, 230, 0.45)" : "rgba(255, 237, 213, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // Player trail
+      const skin = getActiveSkin();
+      for (const t of player.trail) {
+        const alpha = Math.max(0, t.life / 0.22) * 0.45;
+        ctx.fillStyle = skin.trail;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, player.r * (0.55 + 0.45 * (t.life / 0.22)), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Player core
+      ctx.fillStyle = focusOn ? "#fde047" : skin.color;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.lineWidth = dashTimer > 0 ? 3.5 : 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      // Particles
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Popups
+      ctx.font = "700 12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      for (const u of popups) {
+        ctx.globalAlpha = Math.max(0, u.life / u.maxLife);
+        ctx.fillStyle = u.color;
+        ctx.fillText(u.text, u.x, u.y);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+    }
+
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      update(dt);
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
