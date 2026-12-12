@@ -26,14 +26,14 @@
 
     #game-wrap {
       position: relative;
-      width: min(96vw, 1160px);
+      width: min(99vw, 1280px);
       aspect-ratio: 16 / 10;
-      max-height: 92vh;
+      max-height: 96vh;
       border: 1px solid rgba(125, 195, 255, 0.28);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       background: radial-gradient(circle at 28% 35%, #13203d 0%, #090f1d 68%, #04070f 100%);
-      box-shadow: 0 26px 75px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
     }
 
     canvas {
@@ -44,31 +44,30 @@
 
     #hud {
       position: absolute;
-      top: 12px;
-      left: 14px;
-      right: 14px;
+      top: 10px;
+      left: 12px;
+      right: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
-      font-size: 12px;
-      letter-spacing: 0.65px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
     }
 
     .pill {
       background: rgba(9, 15, 28, 0.82);
       border: 1px solid rgba(148, 184, 255, 0.18);
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 5px 9px;
+      border-radius: 7px;
       color: #a3b8dc;
-      backdrop-filter: blur(4px);
     }
 
     .pill strong {
       color: #ffffff;
       font-weight: 800;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
     .pill.coins-pill {
@@ -90,7 +89,7 @@
     #controls-hud {
       margin-left: auto;
       display: flex;
-      gap: 7px;
+      gap: 6px;
       pointer-events: auto;
     }
 
@@ -98,9 +97,9 @@
       background: rgba(18, 29, 54, 0.9);
       color: #e2ecff;
       border: 1px solid rgba(125, 185, 255, 0.3);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -111,17 +110,17 @@
 
     #surgeBanner {
       position: absolute;
-      top: 52px;
+      top: 44px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(250, 204, 21, 0.16);
       border: 1px solid rgba(250, 204, 21, 0.55);
       color: #fde047;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -133,33 +132,32 @@
 
     #bars-hud {
       position: absolute;
-      left: 14px;
-      bottom: 12px;
+      left: 12px;
+      bottom: 10px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
-      font-size: 11px;
+      font-size: 10px;
       color: #bdd0ee;
     }
 
     .bar-box {
       background: rgba(9, 15, 28, 0.82);
       border: 1px solid rgba(148, 184, 255, 0.15);
-      padding: 6px 10px;
-      border-radius: 8px;
-      min-width: 142px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      min-width: 126px;
     }
 
     .bar-label {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .bar-track {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
@@ -183,11 +181,11 @@
       position: absolute;
       inset: 0;
       background: rgba(4, 7, 15, 0.78);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
 
     #overlay.visible {
@@ -195,50 +193,58 @@
     }
 
     .card {
-      width: min(580px, 100%);
-      max-height: 92%;
+      width: min(690px, 97%);
+      max-height: 95%;
       overflow-y: auto;
       text-align: center;
       background: rgba(12, 19, 36, 0.97);
       border: 1px solid rgba(125, 195, 255, 0.28);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 27px;
-      letter-spacing: 2px;
+      font-size: 22px;
+      letter-spacing: 1.5px;
       color: #5ce1e6;
-      margin-bottom: 4px;
+      line-height: 1.1;
     }
 
     .tagline {
       color: #c5d5ef;
-      font-size: 12px;
-      line-height: 1.45;
-      margin-bottom: 10px;
+      font-size: 11px;
+      line-height: 1.3;
+      text-align: left;
     }
 
     .wallet-bar {
       display: inline-flex;
-      gap: 14px;
+      gap: 10px;
       background: rgba(23, 34, 62, 0.9);
       border: 1px solid rgba(250, 204, 21, 0.28);
-      padding: 6px 14px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       color: #fde047;
-      margin-bottom: 10px;
     }
 
     .daily-box {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.1));
-      border: 1px solid rgba(250, 204, 21, 0.34);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      background: rgba(250, 204, 21, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
       text-align: left;
     }
 
@@ -247,18 +253,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
 
     .daily-title {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: #fde047;
     }
 
     .daily-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #cbd5e1;
     }
 
@@ -266,9 +272,9 @@
       background: linear-gradient(90deg, #facc15, #f59e0b);
       color: #111827;
       border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 10px;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -283,24 +289,23 @@
     .streak-days {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
     }
 
     .day-cell {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 7px;
-      padding: 4px 2px;
+      border-radius: 6px;
+      padding: 3px 2px;
       text-align: center;
-      font-size: 10px;
+      font-size: 9px;
       color: #94a3b8;
     }
 
     .day-cell strong {
       display: block;
       color: #f8fafc;
-      font-size: 10.5px;
-      margin-top: 1px;
+      font-size: 9.5px;
     }
 
     .day-cell.claimed {
@@ -311,57 +316,57 @@
 
     .day-cell.today {
       border-color: #facc15;
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25);
     }
 
     .section-title {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #8fa6cc;
       text-align: left;
-      margin: 8px 0 6px;
+      margin: 6px 0 4px;
     }
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .shop-item {
       background: rgba(20, 30, 54, 0.88);
       border: 1px solid rgba(148, 184, 255, 0.18);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 8px;
+      padding: 6px 7px;
       text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .shop-top {
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
     }
 
     .shop-desc {
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #9fb4d8;
-      line-height: 1.35;
+      line-height: 1.25;
     }
 
     .item-btn {
-      align-self: flex-start;
+      align-self: stretch;
+      text-align: center;
       background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 7px;
-      padding: 4px 9px;
-      font-size: 10.5px;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 9.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -384,21 +389,24 @@
     }
 
     .skin-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .skin-chip {
       background: rgba(20, 30, 54, 0.9);
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 10.5px;
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .skin-chip.active {
@@ -410,11 +418,11 @@
     #summaryBox {
       background: rgba(20, 30, 54, 0.85);
       border: 1px solid rgba(148, 184, 255, 0.18);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 1.55;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      line-height: 1.4;
       color: #dbeafe;
     }
 
@@ -427,11 +435,11 @@
       background: linear-gradient(90deg, #38bdf8, #5ce1e6);
       color: #05101d;
       border: none;
-      padding: 12px 24px;
-      border-radius: 11px;
-      font-size: 15px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       cursor: pointer;
     }
 
@@ -440,10 +448,9 @@
     }
 
     .keys-help {
-      margin-top: 10px;
-      font-size: 10.5px;
+      margin-top: 7px;
+      font-size: 9.5px;
       color: #8ea5cc;
-      line-height: 1.45;
     }
   </style>
 </head>
@@ -468,25 +475,26 @@
 
     <div id="bars-hud">
       <div class="bar-box">
-        <div class="bar-label"><span>FOCUS (SPACE / RMB)</span><span id="focusPct">100%</span></div>
+        <div class="bar-label"><span>FOCUS (SPACE/RMB)</span><span id="focusPct">100%</span></div>
         <div class="bar-track"><div id="focusFill" class="bar-fill"></div></div>
       </div>
       <div class="bar-box">
-        <div class="bar-label"><span>DASH (SHIFT / LMB)</span><span id="dashPct">100%</span></div>
+        <div class="bar-label"><span>DASH (SHIFT/LMB)</span><span id="dashPct">100%</span></div>
         <div class="bar-track"><div id="dashFill" class="bar-fill"></div></div>
       </div>
     </div>
 
     <div id="overlay" class="visible">
       <div class="card">
-        <h1 id="overlayTitle">PULSE SHIFT</h1>
-        <p id="overlayDesc" class="tagline">
-          Claim daily coins, unlock abilities &amp; skins, graze waves for combos, and beat the adaptive AI.
-        </p>
-
-        <div class="wallet-bar">
-          <span>WALLET: <span id="walletCoins">0</span> COINS</span>
-          <span>BEST: <span id="walletBest">0</span></span>
+        <div class="top-strip">
+          <div>
+            <h1 id="overlayTitle">PULSE SHIFT</h1>
+            <p id="overlayDesc" class="tagline">Claim daily coins, unlock upgrades &amp; beat the adaptive AI.</p>
+          </div>
+          <div class="wallet-bar">
+            <span>WALLET: <span id="walletCoins">0</span></span>
+            <span>BEST: <span id="walletBest">0</span></span>
+          </div>
         </div>
 
         <div class="daily-box">
@@ -502,16 +510,16 @@
 
         <div id="summaryBox" class="hidden"></div>
 
-        <div class="section-title">ABILITIES (UNLOCK &amp; TOGGLE)</div>
+        <div class="section-title">ABILITIES</div>
         <div id="abilityGrid" class="grid-cards"></div>
 
-        <div class="section-title">CORE SKINS</div>
+        <div class="section-title">SKINS</div>
         <div id="skinRow" class="skin-row"></div>
 
         <button id="playBtn" type="button">PLAY NOW</button>
         <div class="keys-help">
           Move: <strong>WASD / Arrows / Mouse</strong> &nbsp;|&nbsp;
-          Dash: <strong>Shift / Left-Click</strong> &nbsp;|&nbsp;
+          Dash: <strong>Shift / Click</strong> &nbsp;|&nbsp;
           Slow Focus: <strong>Space / Right-Click</strong> &nbsp;|&nbsp;
           Pause: <strong>P / Esc</strong>
         </div>
@@ -584,10 +592,10 @@
     const DAILY_REWARDS = [25, 40, 55, 75, 95, 120, 180];
 
     const ABILITIES = [
-      { id: "magnet", name: "MAGNET FIELD", cost: 40, desc: "Pulls nearby coins & cells toward your core." },
-      { id: "shield", name: "AEGIS SHIELD", cost: 65, desc: "Absorbs 1 hazard hit per run & clears nearby threats." },
-      { id: "overdrive", name: "OVERDRIVE DASH", cost: 50, desc: "Faster dash recharge + wider dash burst." },
-      { id: "chrono", name: "CHRONO FOCUS", cost: 55, desc: "Slower time-dilation & slower focus drain." }
+      { id: "magnet", name: "MAGNET", cost: 40, desc: "Pulls nearby coins & cells." },
+      { id: "shield", name: "SHIELD", cost: 65, desc: "Blocks 1 hit & clears nearby." },
+      { id: "overdrive", name: "OVERDRIVE", cost: 50, desc: "Faster dash & recharge." },
+      { id: "chrono", name: "CHRONO", cost: 55, desc: "Deeper slow-mo focus." }
     ];
 
     const SKINS = [
@@ -621,7 +629,7 @@
     let activeSkinId = localStorage.getItem("ps_skin_v4") || "cyan";
 
     let dailyState = JSON.parse(localStorage.getItem("ps_daily_v4") || "null") || {
-      streakDay: 0, // 0..6 completed days in current cycle
+      streakDay: 0,
       lastClaimDate: null
     };
 
@@ -638,7 +646,6 @@
       if (dailyState.lastClaimDate === yesterday) {
         return dailyState.streakDay % 7;
       }
-      // Missed a day: gentle reset to Day 1 so player isn't punished harshly
       if (dailyState.lastClaimDate !== null) {
         dailyState.streakDay = 0;
       }
@@ -690,11 +697,11 @@
       if (claimable) {
         claimDailyBtn.disabled = false;
         claimDailyBtn.textContent = `CLAIM +${rewardAmt}`;
-        dailyStatusText.textContent = `Day ${idx + 1} reward ready! Come back tomorrow for +${DAILY_REWARDS[(idx + 1) % 7]}.`;
+        dailyStatusText.textContent = `Day ${idx + 1} ready! Tomorrow: +${DAILY_REWARDS[(idx + 1) % 7]}`;
       } else {
         claimDailyBtn.disabled = true;
-        claimDailyBtn.textContent = "CLAIMED TODAY";
-        dailyStatusText.textContent = `Day ${idx + 1} claimed! Return tomorrow for Day ${((idx + 1) % 7) + 1} (+${DAILY_REWARDS[(idx + 1) % 7]} coins).`;
+        claimDailyBtn.textContent = "CLAIMED";
+        dailyStatusText.textContent = `Day ${idx + 1} claimed! Next: Day ${((idx + 1) % 7) + 1} (+${DAILY_REWARDS[(idx + 1) % 7]})`;
       }
     }
 
@@ -726,7 +733,7 @@
 
         if (!owned) {
           btn.className = "item-btn buy";
-          btn.textContent = `UNLOCK (${ab.cost} COINS)`;
+          btn.textContent = `BUY (${ab.cost})`;
           btn.disabled = walletCoins < ab.cost;
           btn.addEventListener("click", () => {
             if (walletCoins < ab.cost) return;
@@ -739,7 +746,7 @@
           });
         } else {
           btn.className = "item-btn" + (on ? " equipped" : "");
-          btn.textContent = on ? "ACTIVE (ON)" : "EQUIP (OFF)";
+          btn.textContent = on ? "ON" : "OFF";
           btn.addEventListener("click", () => {
             if (on) {
               enabledAbilities = enabledAbilities.filter(x => x !== ab.id);
@@ -753,7 +760,7 @@
         }
 
         card.innerHTML = `
-          <div class="shop-top"><span>${ab.name}</span></div>
+          <div class="shop-top">${ab.name}</div>
           <div class="shop-desc">${ab.desc}</div>
         `;
         card.appendChild(btn);
@@ -776,7 +783,7 @@
             renderShop();
           });
         } else {
-          chip.textContent = `${sk.name} (${sk.cost} COINS)`;
+          chip.textContent = `${sk.name} (${sk.cost})`;
           chip.disabled = walletCoins < sk.cost;
           chip.addEventListener("click", () => {
             if (walletCoins < sk.cost) return;
@@ -934,7 +941,7 @@
         surgeBanner.classList.remove("show");
         pauseBtn.textContent = "RESUME";
         overlayTitle.textContent = "PAUSED";
-        overlayDesc.textContent = "Run paused. Claim daily coins, equip abilities/skins, or resume.";
+        overlayDesc.textContent = "Run paused. Claim daily coins, toggle upgrades, or resume.";
         summaryBox.classList.add("hidden");
         renderShop();
         playBtn.textContent = "RESUME";
@@ -966,12 +973,12 @@
       renderShop();
 
       overlayTitle.textContent = isNewBest ? "NEW HIGH SCORE!" : "RUN COMPLETE";
-      overlayDesc.textContent = "Coins added to your wallet! Come back daily for streak rewards & upgrades.";
+      overlayDesc.textContent = "Coins saved! Upgrade abilities/skins or jump right back in.";
 
       summaryBox.classList.remove("hidden");
       summaryBox.innerHTML =
-        `Score: <strong>${finalScore}</strong> &nbsp;|&nbsp; Coins Earned: <strong>+${runCoins}</strong><br>` +
-        `AI Read: <strong>${playerStyle}</strong> &nbsp;|&nbsp; Peak Adapt: <strong>${adapt.toFixed(1)}x</strong><br>` +
+        `Score: <strong>${finalScore}</strong> &nbsp;|&nbsp; Coins Earned: <strong>+${runCoins}</strong> &nbsp;|&nbsp; ` +
+        `AI: <strong>${playerStyle}</strong> &nbsp;|&nbsp; Adapt: <strong>${adapt.toFixed(1)}x</strong> &nbsp;|&nbsp; ` +
         `Grazes: <strong>${grazeCount}</strong> &nbsp;|&nbsp; Cells: <strong>${cellsCount}</strong> &nbsp;|&nbsp; Time: <strong>${survival.toFixed(1)}s</strong>`;
 
       playBtn.textContent = "PLAY AGAIN";
