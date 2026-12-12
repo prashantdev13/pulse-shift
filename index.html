@@ -195,19 +195,19 @@
     }
 
     .card {
-      width: min(560px, 100%);
+      width: min(580px, 100%);
       max-height: 92%;
       overflow-y: auto;
       text-align: center;
       background: rgba(12, 19, 36, 0.97);
       border: 1px solid rgba(125, 195, 255, 0.28);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 27px;
       letter-spacing: 2px;
       color: #5ce1e6;
       margin-bottom: 4px;
@@ -215,9 +215,9 @@
 
     .tagline {
       color: #c5d5ef;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .wallet-bar {
@@ -230,7 +230,88 @@
       font-size: 12px;
       font-weight: 700;
       color: #fde047;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .daily-box {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .daily-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .daily-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #fde047;
+    }
+
+    .daily-sub {
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+
+    #claimDailyBtn {
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #claimDailyBtn:disabled {
+      background: rgba(148, 163, 184, 0.22);
+      color: #94a3b8;
+      cursor: default;
+    }
+
+    .streak-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .day-cell {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 7px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .day-cell strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+
+    .day-cell.claimed {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(20, 83, 45, 0.35);
+      color: #86efac;
+    }
+
+    .day-cell.today {
+      border-color: #facc15;
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25);
     }
 
     .section-title {
@@ -246,7 +327,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .shop-item {
@@ -262,9 +343,6 @@
     }
 
     .shop-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       font-size: 12px;
       font-weight: 800;
       color: #ffffff;
@@ -333,10 +411,10 @@
       background: rgba(20, 30, 54, 0.85);
       border: 1px solid rgba(148, 184, 255, 0.18);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.55;
       color: #dbeafe;
     }
 
@@ -362,7 +440,7 @@
     }
 
     .keys-help {
-      margin-top: 11px;
+      margin-top: 10px;
       font-size: 10.5px;
       color: #8ea5cc;
       line-height: 1.45;
@@ -403,12 +481,23 @@
       <div class="card">
         <h1 id="overlayTitle">PULSE SHIFT</h1>
         <p id="overlayDesc" class="tagline">
-          Collect coins &amp; cells, graze hazards for combos, unlock abilities, and beat the adaptive AI.
+          Claim daily coins, unlock abilities &amp; skins, graze waves for combos, and beat the adaptive AI.
         </p>
 
         <div class="wallet-bar">
           <span>WALLET: <span id="walletCoins">0</span> COINS</span>
           <span>BEST: <span id="walletBest">0</span></span>
+        </div>
+
+        <div class="daily-box">
+          <div class="daily-header">
+            <div>
+              <div class="daily-title">DAILY LOGIN REWARD</div>
+              <div id="dailyStatusText" class="daily-sub">Come back every day for bigger coin drops</div>
+            </div>
+            <button id="claimDailyBtn" type="button">CLAIM</button>
+          </div>
+          <div id="streakDays" class="streak-days"></div>
         </div>
 
         <div id="summaryBox" class="hidden"></div>
@@ -444,6 +533,9 @@
     const bestEl = document.getElementById("bestVal");
     const walletCoinsEl = document.getElementById("walletCoins");
     const walletBestEl = document.getElementById("walletBest");
+    const dailyStatusText = document.getElementById("dailyStatusText");
+    const claimDailyBtn = document.getElementById("claimDailyBtn");
+    const streakDaysEl = document.getElementById("streakDays");
     const surgeBanner = document.getElementById("surgeBanner");
     const pauseBtn = document.getElementById("pauseBtn");
     const muteBtn = document.getElementById("muteBtn");
@@ -489,6 +581,8 @@
       } catch (_) {}
     }
 
+    const DAILY_REWARDS = [25, 40, 55, 75, 95, 120, 180];
+
     const ABILITIES = [
       { id: "magnet", name: "MAGNET FIELD", cost: 40, desc: "Pulls nearby coins & cells toward your core." },
       { id: "shield", name: "AEGIS SHIELD", cost: 65, desc: "Absorbs 1 hazard hit per run & clears nearby threats." },
@@ -503,20 +597,62 @@
       { id: "emerald", name: "HYPER CELL", cost: 140, color: "#86efac", trail: "#22c55e" }
     ];
 
-    let bestScore = Number(localStorage.getItem("ps_best_v3") || 0);
-    let walletCoins = Number(localStorage.getItem("ps_coins_v3") || 0);
-    let unlockedAbilities = JSON.parse(localStorage.getItem("ps_abil_v3") || "[]");
-    let enabledAbilities = JSON.parse(localStorage.getItem("ps_abil_on_v3") || "[]");
-    let unlockedSkins = JSON.parse(localStorage.getItem("ps_skins_v3") || '["cyan"]');
-    let activeSkinId = localStorage.getItem("ps_skin_v3") || "cyan";
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getYesterdayKey() {
+      const d = new Date(Date.now() - 86400000);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    let bestScore = Number(localStorage.getItem("ps_best_v4") || 0);
+    let walletCoins = Number(localStorage.getItem("ps_coins_v4") || 0);
+    let unlockedAbilities = JSON.parse(localStorage.getItem("ps_abil_v4") || "[]");
+    let enabledAbilities = JSON.parse(localStorage.getItem("ps_abil_on_v4") || "[]");
+    let unlockedSkins = JSON.parse(localStorage.getItem("ps_skins_v4") || '["cyan"]');
+    let activeSkinId = localStorage.getItem("ps_skin_v4") || "cyan";
+
+    let dailyState = JSON.parse(localStorage.getItem("ps_daily_v4") || "null") || {
+      streakDay: 0, // 0..6 completed days in current cycle
+      lastClaimDate: null
+    };
+
+    function canClaimToday() {
+      return dailyState.lastClaimDate !== getTodayKey();
+    }
+
+    function getCurrentRewardIndex() {
+      const today = getTodayKey();
+      const yesterday = getYesterdayKey();
+      if (dailyState.lastClaimDate === today) {
+        return Math.max(0, Math.min(6, dailyState.streakDay - 1));
+      }
+      if (dailyState.lastClaimDate === yesterday) {
+        return dailyState.streakDay % 7;
+      }
+      // Missed a day: gentle reset to Day 1 so player isn't punished harshly
+      if (dailyState.lastClaimDate !== null) {
+        dailyState.streakDay = 0;
+      }
+      return dailyState.streakDay % 7;
+    }
 
     function saveProgress() {
-      localStorage.setItem("ps_best_v3", String(bestScore));
-      localStorage.setItem("ps_coins_v3", String(walletCoins));
-      localStorage.setItem("ps_abil_v3", JSON.stringify(unlockedAbilities));
-      localStorage.setItem("ps_abil_on_v3", JSON.stringify(enabledAbilities));
-      localStorage.setItem("ps_skins_v3", JSON.stringify(unlockedSkins));
-      localStorage.setItem("ps_skin_v3", activeSkinId);
+      localStorage.setItem("ps_best_v4", String(bestScore));
+      localStorage.setItem("ps_coins_v4", String(walletCoins));
+      localStorage.setItem("ps_abil_v4", JSON.stringify(unlockedAbilities));
+      localStorage.setItem("ps_abil_on_v4", JSON.stringify(enabledAbilities));
+      localStorage.setItem("ps_skins_v4", JSON.stringify(unlockedSkins));
+      localStorage.setItem("ps_skin_v4", activeSkinId);
+      localStorage.setItem("ps_daily_v4", JSON.stringify(dailyState));
     }
 
     function hasAbility(id) {
@@ -533,8 +669,50 @@
       walletCoinsEl.textContent = String(walletCoins);
     }
 
+    function renderDailyCard() {
+      const claimable = canClaimToday();
+      const idx = getCurrentRewardIndex();
+      const rewardAmt = DAILY_REWARDS[idx];
+
+      streakDaysEl.innerHTML = "";
+      DAILY_REWARDS.forEach((amt, i) => {
+        const cell = document.createElement("div");
+        const isClaimed =
+          (dailyState.lastClaimDate === getTodayKey() && i <= idx) ||
+          (claimable && i < idx);
+        const isToday = claimable && i === idx;
+
+        cell.className = "day-cell" + (isClaimed ? " claimed" : "") + (isToday ? " today" : "");
+        cell.innerHTML = `<span>D${i + 1}</span><strong>+${amt}</strong>`;
+        streakDaysEl.appendChild(cell);
+      });
+
+      if (claimable) {
+        claimDailyBtn.disabled = false;
+        claimDailyBtn.textContent = `CLAIM +${rewardAmt}`;
+        dailyStatusText.textContent = `Day ${idx + 1} reward ready! Come back tomorrow for +${DAILY_REWARDS[(idx + 1) % 7]}.`;
+      } else {
+        claimDailyBtn.disabled = true;
+        claimDailyBtn.textContent = "CLAIMED TODAY";
+        dailyStatusText.textContent = `Day ${idx + 1} claimed! Return tomorrow for Day ${((idx + 1) % 7) + 1} (+${DAILY_REWARDS[(idx + 1) % 7]} coins).`;
+      }
+    }
+
+    claimDailyBtn.addEventListener("click", () => {
+      if (!canClaimToday()) return;
+      const idx = getCurrentRewardIndex();
+      const bonus = DAILY_REWARDS[idx];
+      walletCoins += bonus;
+      dailyState.lastClaimDate = getTodayKey();
+      dailyState.streakDay = ((idx + 1) % 7);
+      saveProgress();
+      sfx(760, 0.13, "triangle", 0.09, 1280);
+      renderShop();
+    });
+
     function renderShop() {
       syncWalletUI();
+      renderDailyCard();
       abilityGrid.innerHTML = "";
 
       ABILITIES.forEach(ab => {
@@ -637,7 +815,7 @@
     let invulnTimer = 0;
     let shieldActive = false;
     let surgeTimer = 0;
-    let nextSurgeAt = 11;
+    let nextSurgeAt = 10;
     let shakeTimer = 0;
     let shakeMag = 0;
     let hitstopTimer = 0;
@@ -756,7 +934,7 @@
         surgeBanner.classList.remove("show");
         pauseBtn.textContent = "RESUME";
         overlayTitle.textContent = "PAUSED";
-        overlayDesc.textContent = "Run paused. Equip abilities/skins or jump right back in.";
+        overlayDesc.textContent = "Run paused. Claim daily coins, equip abilities/skins, or resume.";
         summaryBox.classList.add("hidden");
         renderShop();
         playBtn.textContent = "RESUME";
@@ -788,7 +966,7 @@
       renderShop();
 
       overlayTitle.textContent = isNewBest ? "NEW HIGH SCORE!" : "RUN COMPLETE";
-      overlayDesc.textContent = "Coins added to your wallet! Unlock abilities or skins for an even stronger next run.";
+      overlayDesc.textContent = "Coins added to your wallet! Come back daily for streak rewards & upgrades.";
 
       summaryBox.classList.remove("hidden");
       summaryBox.innerHTML =
@@ -960,7 +1138,6 @@
       survival += dt;
       updateAdaptiveEngine(dt);
 
-      // Coin Surge event
       if (survival >= nextSurgeAt && surgeTimer <= 0) {
         surgeTimer = 4.2;
         nextSurgeAt = survival + 15;
@@ -1051,7 +1228,6 @@
         coinTimer = surgeTimer > 0 ? 0.34 : 1.05 + Math.random() * 0.7;
       }
 
-      // Hazards
       for (let i = hazards.length - 1; i >= 0; i--) {
         const h = hazards[i];
         h.x -= h.vx * dt * worldScale;
@@ -1107,7 +1283,6 @@
       const magnetOn = hasAbility("magnet");
       const magnetRadius = magnetOn ? 185 : 0;
 
-      // Cells
       for (let i = cells.length - 1; i >= 0; i--) {
         const c = cells[i];
         c.pulse += dt * 6;
@@ -1140,7 +1315,6 @@
         if (c.x < -25) cells.splice(i, 1);
       }
 
-      // Coins
       for (let i = coinDrops.length - 1; i >= 0; i--) {
         const cn = coinDrops[i];
         cn.spin += dt * 8;
@@ -1231,7 +1405,6 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Magnet radius ring
       if (hasAbility("magnet") && mode === "playing") {
         ctx.strokeStyle = "rgba(250, 204, 21, 0.14)";
         ctx.lineWidth = 1.2;
@@ -1240,7 +1413,6 @@
         ctx.stroke();
       }
 
-      // Cells
       for (const c of cells) {
         ctx.fillStyle = "rgba(74, 222, 128, 0.2)";
         ctx.beginPath();
@@ -1253,7 +1425,6 @@
         ctx.fill();
       }
 
-      // Coins
       for (const cn of coinDrops) {
         const scaleX = Math.max(0.35, Math.abs(Math.cos(cn.spin)));
         ctx.save();
@@ -1269,7 +1440,6 @@
         ctx.restore();
       }
 
-      // Hazards
       for (const h of hazards) {
         const isWave = h.oscAmp > 0;
         ctx.fillStyle = isWave ? "#fb7185" : "#f97316";
@@ -1278,7 +1448,6 @@
         ctx.fill();
       }
 
-      // Player trail & core
       const skin = getSkin();
       for (const t of player.trail) {
         ctx.globalAlpha = Math.max(0, t.life / 0.22) * 0.45;
@@ -1298,7 +1467,6 @@
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
 
-      // Active Shield ring
       if (shieldActive) {
         ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
         ctx.lineWidth = 2.2;
