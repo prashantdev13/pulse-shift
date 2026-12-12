@@ -15,8 +15,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #060911;
-      color: #eef4ff;
+      background: #050811;
+      color: #f1f5ff;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       display: flex;
       align-items: center;
@@ -26,14 +26,14 @@
 
     #game-wrap {
       position: relative;
-      width: min(96vw, 1140px);
+      width: min(96vw, 1160px);
       aspect-ratio: 16 / 10;
       max-height: 92vh;
-      border: 1px solid rgba(110, 185, 255, 0.24);
+      border: 1px solid rgba(125, 195, 255, 0.28);
       border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at 30% 35%, #111b33 0%, #090e1a 70%, #050810 100%);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      background: radial-gradient(circle at 28% 35%, #13203d 0%, #090f1d 68%, #04070f 100%);
+      box-shadow: 0 26px 75px rgba(0, 0, 0, 0.8);
     }
 
     canvas {
@@ -50,56 +50,85 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
       font-size: 12px;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.65px;
     }
 
     .pill {
-      background: rgba(10, 16, 30, 0.78);
-      border: 1px solid rgba(148, 184, 255, 0.16);
-      padding: 6px 11px;
+      background: rgba(9, 15, 28, 0.82);
+      border: 1px solid rgba(148, 184, 255, 0.18);
+      padding: 6px 10px;
       border-radius: 8px;
-      color: #9cb2d9;
+      color: #a3b8dc;
       backdrop-filter: blur(4px);
     }
 
     .pill strong {
       color: #ffffff;
-      font-weight: 700;
-      margin-left: 5px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .pill.coins-pill {
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .pill.coins-pill strong {
+      color: #facc15;
+    }
+
+    .pill.combo-pill strong {
+      color: #fb923c;
     }
 
     .pill.style-pill strong {
       color: #5ce1e6;
     }
 
-    .pill.combo-pill strong {
-      color: #fbbf24;
-    }
-
     #controls-hud {
       margin-left: auto;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
     .hud-btn {
-      background: rgba(18, 28, 52, 0.88);
-      color: #dce8ff;
-      border: 1px solid rgba(125, 185, 255, 0.28);
-      padding: 6px 11px;
+      background: rgba(18, 29, 54, 0.9);
+      color: #e2ecff;
+      border: 1px solid rgba(125, 185, 255, 0.3);
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      letter-spacing: 0.5px;
     }
 
     .hud-btn:hover {
-      background: rgba(32, 50, 90, 0.96);
+      background: rgba(34, 54, 96, 0.96);
+    }
+
+    #surgeBanner {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    #surgeBanner.show {
+      opacity: 1;
     }
 
     #bars-hud {
@@ -107,19 +136,19 @@
       left: 14px;
       bottom: 12px;
       display: flex;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
       pointer-events: none;
       font-size: 11px;
-      color: #b5c7e6;
-      letter-spacing: 0.6px;
+      color: #bdd0ee;
     }
 
     .bar-box {
-      background: rgba(10, 16, 30, 0.78);
-      border: 1px solid rgba(148, 184, 255, 0.14);
+      background: rgba(9, 15, 28, 0.82);
+      border: 1px solid rgba(148, 184, 255, 0.15);
       padding: 6px 10px;
       border-radius: 8px;
-      min-width: 148px;
+      min-width: 142px;
     }
 
     .bar-label {
@@ -140,7 +169,6 @@
       height: 100%;
       width: 100%;
       border-radius: 999px;
-      transition: width 0.06s linear;
     }
 
     #focusFill {
@@ -154,12 +182,12 @@
     #overlay {
       position: absolute;
       inset: 0;
-      background: rgba(5, 8, 17, 0.76);
+      background: rgba(4, 7, 15, 0.78);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     #overlay.visible {
@@ -167,66 +195,148 @@
     }
 
     .card {
-      width: min(500px, 100%);
+      width: min(560px, 100%);
+      max-height: 92%;
+      overflow-y: auto;
       text-align: center;
-      background: rgba(13, 20, 38, 0.96);
-      border: 1px solid rgba(125, 190, 255, 0.25);
+      background: rgba(12, 19, 36, 0.97);
+      border: 1px solid rgba(125, 195, 255, 0.28);
       border-radius: 16px;
-      padding: 24px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      padding: 20px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 28px;
       letter-spacing: 2px;
       color: #5ce1e6;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .tagline {
-      color: #c2d2ed;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 14px;
+      color: #c5d5ef;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .wallet-bar {
+      display: inline-flex;
+      gap: 14px;
+      background: rgba(23, 34, 62, 0.9);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #8fa6cc;
+      text-align: left;
+      margin: 8px 0 6px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .shop-item {
+      background: rgba(20, 30, 54, 0.88);
+      border: 1px solid rgba(148, 184, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .shop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .shop-desc {
+      font-size: 10.5px;
+      color: #9fb4d8;
+      line-height: 1.35;
+    }
+
+    .item-btn {
+      align-self: flex-start;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .item-btn.equipped {
+      background: rgba(74, 222, 128, 0.2);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .item-btn.buy {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+
+    .item-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .skin-row {
       display: flex;
-      justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .skin-btn {
-      background: rgba(22, 33, 60, 0.9);
+    .skin-chip {
+      background: rgba(20, 30, 54, 0.9);
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 6px 9px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .skin-btn.active {
+    .skin-chip.active {
       border-color: #5ce1e6;
       color: #5ce1e6;
-      background: rgba(20, 50, 72, 0.9);
-    }
-
-    .skin-btn.locked {
-      opacity: 0.6;
+      background: rgba(22, 54, 76, 0.92);
     }
 
     #summaryBox {
       background: rgba(20, 30, 54, 0.85);
-      border: 1px solid rgba(148, 184, 255, 0.16);
+      border: 1px solid rgba(148, 184, 255, 0.18);
       border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       font-size: 12px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: #dbeafe;
     }
 
@@ -235,28 +345,27 @@
     }
 
     #playBtn {
+      width: 100%;
       background: linear-gradient(90deg, #38bdf8, #5ce1e6);
       color: #05101d;
       border: none;
-      padding: 12px 36px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 11px;
       font-size: 15px;
       font-weight: 900;
       letter-spacing: 1.1px;
       cursor: pointer;
-      transition: transform 0.1s ease, filter 0.15s ease;
     }
 
     #playBtn:hover {
       filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .keys-help {
-      margin-top: 14px;
-      font-size: 11px;
+      margin-top: 11px;
+      font-size: 10.5px;
       color: #8ea5cc;
-      line-height: 1.5;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -266,15 +375,18 @@
 
     <div id="hud">
       <div class="pill">SCORE <strong id="scoreVal">0</strong></div>
+      <div class="pill coins-pill">COINS <strong id="coinsVal">0</strong></div>
       <div class="pill combo-pill">COMBO <strong id="comboVal">x1.0</strong></div>
       <div class="pill">ADAPT <strong id="adaptVal">1.0x</strong></div>
-      <div class="pill style-pill">AI READ <strong id="styleVal">BALANCED</strong></div>
+      <div class="pill style-pill">AI <strong id="styleVal">BALANCED</strong></div>
       <div class="pill">BEST <strong id="bestVal">0</strong></div>
       <div id="controls-hud">
         <button id="pauseBtn" class="hud-btn" type="button">PAUSE</button>
         <button id="muteBtn" class="hud-btn" type="button">SFX: ON</button>
       </div>
     </div>
+
+    <div id="surgeBanner">COIN SURGE ACTIVE — 2X COINS!</div>
 
     <div id="bars-hud">
       <div class="bar-box">
@@ -291,16 +403,26 @@
       <div class="card">
         <h1 id="overlayTitle">PULSE SHIFT</h1>
         <p id="overlayDesc" class="tagline">
-          Dodge waves, graze hazards for combo multipliers &amp; collect energy cells. The game adapts to how you play.
+          Collect coins &amp; cells, graze hazards for combos, unlock abilities, and beat the adaptive AI.
         </p>
 
-        <div id="skinRow" class="skin-row"></div>
+        <div class="wallet-bar">
+          <span>WALLET: <span id="walletCoins">0</span> COINS</span>
+          <span>BEST: <span id="walletBest">0</span></span>
+        </div>
+
         <div id="summaryBox" class="hidden"></div>
+
+        <div class="section-title">ABILITIES (UNLOCK &amp; TOGGLE)</div>
+        <div id="abilityGrid" class="grid-cards"></div>
+
+        <div class="section-title">CORE SKINS</div>
+        <div id="skinRow" class="skin-row"></div>
 
         <button id="playBtn" type="button">PLAY NOW</button>
         <div class="keys-help">
           Move: <strong>WASD / Arrows / Mouse</strong> &nbsp;|&nbsp;
-          Dash: <strong>Shift / Click</strong> &nbsp;|&nbsp;
+          Dash: <strong>Shift / Left-Click</strong> &nbsp;|&nbsp;
           Slow Focus: <strong>Space / Right-Click</strong> &nbsp;|&nbsp;
           Pause: <strong>P / Esc</strong>
         </div>
@@ -315,10 +437,14 @@
     const H = canvas.height;
 
     const scoreEl = document.getElementById("scoreVal");
+    const coinsEl = document.getElementById("coinsVal");
     const comboEl = document.getElementById("comboVal");
     const adaptEl = document.getElementById("adaptVal");
     const styleEl = document.getElementById("styleVal");
     const bestEl = document.getElementById("bestVal");
+    const walletCoinsEl = document.getElementById("walletCoins");
+    const walletBestEl = document.getElementById("walletBest");
+    const surgeBanner = document.getElementById("surgeBanner");
     const pauseBtn = document.getElementById("pauseBtn");
     const muteBtn = document.getElementById("muteBtn");
     const focusFill = document.getElementById("focusFill");
@@ -328,11 +454,11 @@
     const overlay = document.getElementById("overlay");
     const overlayTitle = document.getElementById("overlayTitle");
     const overlayDesc = document.getElementById("overlayDesc");
+    const abilityGrid = document.getElementById("abilityGrid");
     const skinRow = document.getElementById("skinRow");
     const summaryBox = document.getElementById("summaryBox");
     const playBtn = document.getElementById("playBtn");
 
-    // Web Audio Synthesizer (zero external asset weight)
     let audioCtx = null;
     let muted = false;
 
@@ -363,49 +489,136 @@
       } catch (_) {}
     }
 
-    // Persistent Progression & Skins
-    const SKINS = [
-      { id: "cyan", name: "ION CYAN", color: "#5ce1e6", trail: "#38bdf8", unlockBest: 0 },
-      { id: "amber", name: "SOLAR CORE", color: "#fde047", trail: "#f59e0b", unlockBest: 350 },
-      { id: "rose", name: "PULSE NOVA", color: "#fda4af", trail: "#fb7185", unlockBest: 800 },
-      { id: "emerald", name: "HYPER CELL", color: "#86efac", trail: "#22c55e", unlockBest: 1500 }
+    const ABILITIES = [
+      { id: "magnet", name: "MAGNET FIELD", cost: 40, desc: "Pulls nearby coins & cells toward your core." },
+      { id: "shield", name: "AEGIS SHIELD", cost: 65, desc: "Absorbs 1 hazard hit per run & clears nearby threats." },
+      { id: "overdrive", name: "OVERDRIVE DASH", cost: 50, desc: "Faster dash recharge + wider dash burst." },
+      { id: "chrono", name: "CHRONO FOCUS", cost: 55, desc: "Slower time-dilation & slower focus drain." }
     ];
 
-    let bestScore = Number(localStorage.getItem("ps_best_v2") || 0);
-    let selectedSkinId = localStorage.getItem("ps_skin_v2") || "cyan";
-    if (!SKINS.some(s => s.id === selectedSkinId && bestScore >= s.unlockBest)) {
-      selectedSkinId = "cyan";
-    }
-    bestEl.textContent = String(bestScore);
+    const SKINS = [
+      { id: "cyan", name: "ION CYAN", cost: 0, color: "#5ce1e6", trail: "#38bdf8" },
+      { id: "amber", name: "SOLAR CORE", cost: 35, color: "#fde047", trail: "#f59e0b" },
+      { id: "rose", name: "PULSE NOVA", cost: 80, color: "#fda4af", trail: "#fb7185" },
+      { id: "emerald", name: "HYPER CELL", cost: 140, color: "#86efac", trail: "#22c55e" }
+    ];
 
-    function getActiveSkin() {
-      return SKINS.find(s => s.id === selectedSkinId) || SKINS[0];
+    let bestScore = Number(localStorage.getItem("ps_best_v3") || 0);
+    let walletCoins = Number(localStorage.getItem("ps_coins_v3") || 0);
+    let unlockedAbilities = JSON.parse(localStorage.getItem("ps_abil_v3") || "[]");
+    let enabledAbilities = JSON.parse(localStorage.getItem("ps_abil_on_v3") || "[]");
+    let unlockedSkins = JSON.parse(localStorage.getItem("ps_skins_v3") || '["cyan"]');
+    let activeSkinId = localStorage.getItem("ps_skin_v3") || "cyan";
+
+    function saveProgress() {
+      localStorage.setItem("ps_best_v3", String(bestScore));
+      localStorage.setItem("ps_coins_v3", String(walletCoins));
+      localStorage.setItem("ps_abil_v3", JSON.stringify(unlockedAbilities));
+      localStorage.setItem("ps_abil_on_v3", JSON.stringify(enabledAbilities));
+      localStorage.setItem("ps_skins_v3", JSON.stringify(unlockedSkins));
+      localStorage.setItem("ps_skin_v3", activeSkinId);
     }
 
-    function renderSkins() {
-      skinRow.innerHTML = "";
-      SKINS.forEach(skin => {
-        const unlocked = bestScore >= skin.unlockBest;
+    function hasAbility(id) {
+      return unlockedAbilities.includes(id) && enabledAbilities.includes(id);
+    }
+
+    function getSkin() {
+      return SKINS.find(s => s.id === activeSkinId) || SKINS[0];
+    }
+
+    function syncWalletUI() {
+      bestEl.textContent = String(bestScore);
+      walletBestEl.textContent = String(bestScore);
+      walletCoinsEl.textContent = String(walletCoins);
+    }
+
+    function renderShop() {
+      syncWalletUI();
+      abilityGrid.innerHTML = "";
+
+      ABILITIES.forEach(ab => {
+        const owned = unlockedAbilities.includes(ab.id);
+        const on = enabledAbilities.includes(ab.id);
+        const card = document.createElement("div");
+        card.className = "shop-item";
+
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "skin-btn" + (skin.id === selectedSkinId ? " active" : "") + (!unlocked ? " locked" : "");
-        btn.textContent = unlocked ? skin.name : `${skin.name} (${skin.unlockBest} PTS)`;
-        btn.disabled = !unlocked;
-        btn.addEventListener("click", () => {
-          if (!unlocked) return;
-          selectedSkinId = skin.id;
-          localStorage.setItem("ps_skin_v2", skin.id);
-          sfx(620, 0.07, "triangle", 0.07);
-          renderSkins();
-        });
-        skinRow.appendChild(btn);
+
+        if (!owned) {
+          btn.className = "item-btn buy";
+          btn.textContent = `UNLOCK (${ab.cost} COINS)`;
+          btn.disabled = walletCoins < ab.cost;
+          btn.addEventListener("click", () => {
+            if (walletCoins < ab.cost) return;
+            walletCoins -= ab.cost;
+            unlockedAbilities.push(ab.id);
+            enabledAbilities.push(ab.id);
+            saveProgress();
+            sfx(780, 0.11, "triangle", 0.08, 1120);
+            renderShop();
+          });
+        } else {
+          btn.className = "item-btn" + (on ? " equipped" : "");
+          btn.textContent = on ? "ACTIVE (ON)" : "EQUIP (OFF)";
+          btn.addEventListener("click", () => {
+            if (on) {
+              enabledAbilities = enabledAbilities.filter(x => x !== ab.id);
+            } else {
+              enabledAbilities.push(ab.id);
+            }
+            saveProgress();
+            sfx(560, 0.07, "sine", 0.07);
+            renderShop();
+          });
+        }
+
+        card.innerHTML = `
+          <div class="shop-top"><span>${ab.name}</span></div>
+          <div class="shop-desc">${ab.desc}</div>
+        `;
+        card.appendChild(btn);
+        abilityGrid.appendChild(card);
+      });
+
+      skinRow.innerHTML = "";
+      SKINS.forEach(sk => {
+        const owned = unlockedSkins.includes(sk.id);
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "skin-chip" + (sk.id === activeSkinId ? " active" : "");
+
+        if (owned) {
+          chip.textContent = activeSkinId === sk.id ? `★ ${sk.name}` : sk.name;
+          chip.addEventListener("click", () => {
+            activeSkinId = sk.id;
+            saveProgress();
+            sfx(640, 0.07, "triangle", 0.07);
+            renderShop();
+          });
+        } else {
+          chip.textContent = `${sk.name} (${sk.cost} COINS)`;
+          chip.disabled = walletCoins < sk.cost;
+          chip.addEventListener("click", () => {
+            if (walletCoins < sk.cost) return;
+            walletCoins -= sk.cost;
+            unlockedSkins.push(sk.id);
+            activeSkinId = sk.id;
+            saveProgress();
+            sfx(820, 0.11, "triangle", 0.08, 1240);
+            renderShop();
+          });
+        }
+        skinRow.appendChild(chip);
       });
     }
-    renderSkins();
 
-    // Game & Adaptive AI State
-    let mode = "menu"; // "menu" | "playing" | "paused" | "gameover"
+    renderShop();
+
+    let mode = "menu";
     let score = 0;
+    let runCoins = 0;
     let combo = 1.0;
     let comboTimer = 0;
     let adapt = 1.0;
@@ -415,13 +628,16 @@
     let dashUses = 0;
     let cornerTime = 0;
     let moveDistance = 0;
-    let playerStyle = "BALANCED"; // "CAUTIOUS" | "AGGRESSIVE" | "BALANCED"
+    let playerStyle = "BALANCED";
 
     let focus = 100;
     let focusOn = false;
     let dashCharge = 100;
     let dashTimer = 0;
     let invulnTimer = 0;
+    let shieldActive = false;
+    let surgeTimer = 0;
+    let nextSurgeAt = 11;
     let shakeTimer = 0;
     let shakeMag = 0;
     let hitstopTimer = 0;
@@ -429,10 +645,8 @@
     const player = {
       x: W * 0.24,
       y: H * 0.5,
-      vx: 0,
-      vy: 0,
       r: 14,
-      speed: 410,
+      speed: 415,
       targetX: null,
       targetY: null,
       trail: []
@@ -441,18 +655,20 @@
     const keys = new Set();
     let hazards = [];
     let cells = [];
+    let coinDrops = [];
     let particles = [];
     let popups = [];
-    let stars = Array.from({ length: 42 }, () => ({
+    let stars = Array.from({ length: 44 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
       r: 0.9 + Math.random() * 1.8,
-      sp: 18 + Math.random() * 42,
-      a: 0.14 + Math.random() * 0.35
+      sp: 18 + Math.random() * 44,
+      a: 0.14 + Math.random() * 0.34
     }));
 
-    let hazardTimer = 0.45;
-    let cellTimer = 0.85;
+    let hazardTimer = 0.35;
+    let cellTimer = 0.75;
+    let coinTimer = 0.65;
     let lastTs = 0;
 
     function addPopup(x, y, text, color = "#fde047") {
@@ -478,6 +694,7 @@
 
     function resetRun() {
       score = 0;
+      runCoins = 0;
       combo = 1.0;
       comboTimer = 0;
       adapt = 1.0;
@@ -494,25 +711,31 @@
       dashCharge = 100;
       dashTimer = 0;
       invulnTimer = 0.35;
+      shieldActive = hasAbility("shield");
+      surgeTimer = 0;
+      nextSurgeAt = 10;
+      surgeBanner.classList.remove("show");
       shakeTimer = 0;
       hitstopTimer = 0;
 
       player.x = W * 0.24;
       player.y = H * 0.5;
-      player.vx = 0;
-      player.vy = 0;
       player.targetX = null;
       player.targetY = null;
       player.trail = [];
 
       hazards = [];
       cells = [];
+      coinDrops = [];
       particles = [];
       popups = [];
+
       hazardTimer = 0.35;
       cellTimer = 0.75;
+      coinTimer = 0.55;
 
       scoreEl.textContent = "0";
+      coinsEl.textContent = "0";
       comboEl.textContent = "x1.0";
       adaptEl.textContent = "1.0x";
       styleEl.textContent = "BALANCED";
@@ -523,23 +746,26 @@
       resetRun();
       mode = "playing";
       overlay.classList.remove("visible");
-      sfx(540, 0.11, "triangle", 0.085, 760);
+      sfx(540, 0.11, "triangle", 0.085, 780);
     }
 
     function togglePause() {
       if (mode === "playing") {
         mode = "paused";
         focusOn = false;
+        surgeBanner.classList.remove("show");
         pauseBtn.textContent = "RESUME";
         overlayTitle.textContent = "PAUSED";
-        overlayDesc.textContent = "Take a breather. Your current run and adaptive state are saved.";
+        overlayDesc.textContent = "Run paused. Equip abilities/skins or jump right back in.";
         summaryBox.classList.add("hidden");
+        renderShop();
         playBtn.textContent = "RESUME";
         overlay.classList.add("visible");
       } else if (mode === "paused") {
         mode = "playing";
         pauseBtn.textContent = "PAUSE";
         overlay.classList.remove("visible");
+        if (surgeTimer > 0) surgeBanner.classList.add("show");
       }
     }
 
@@ -547,47 +773,45 @@
       mode = "gameover";
       focusOn = false;
       dashTimer = 0;
+      surgeBanner.classList.remove("show");
       hitstopTimer = 0.08;
       shakeTimer = 0.28;
       shakeMag = 9;
       sfx(190, 0.28, "sawtooth", 0.1, 65);
-      burst(player.x, player.y, getActiveSkin().color, 24, 240);
+      burst(player.x, player.y, getSkin().color, 24, 240);
 
       const finalScore = Math.floor(score);
-      const prevBest = bestScore;
-      const isNewRecord = finalScore > prevBest;
-      if (isNewRecord) {
-        bestScore = finalScore;
-        localStorage.setItem("ps_best_v2", String(bestScore));
-        bestEl.textContent = String(bestScore);
-      }
+      walletCoins += runCoins;
+      const isNewBest = finalScore > bestScore;
+      if (isNewBest) bestScore = finalScore;
+      saveProgress();
+      renderShop();
 
-      renderSkins();
-      overlayTitle.textContent = isNewRecord ? "NEW RECORD!" : "RUN COMPLETE";
-      overlayDesc.textContent = isNewRecord
-        ? "You pushed past your best score and unlocked new progression milestones!"
-        : "One more run? The AI adapts to your playstyle every second.";
+      overlayTitle.textContent = isNewBest ? "NEW HIGH SCORE!" : "RUN COMPLETE";
+      overlayDesc.textContent = "Coins added to your wallet! Unlock abilities or skins for an even stronger next run.";
 
       summaryBox.classList.remove("hidden");
       summaryBox.innerHTML =
-        `Score: <strong>${finalScore}</strong> &nbsp;|&nbsp; Best: <strong>${bestScore}</strong><br>` +
-        `Playstyle Read: <strong>${playerStyle}</strong> &nbsp;|&nbsp; Peak Adapt: <strong>${adapt.toFixed(1)}x</strong><br>` +
-        `Graze Combos: <strong>${grazeCount}</strong> &nbsp;|&nbsp; Cells: <strong>${cellsCount}</strong> &nbsp;|&nbsp; Time: <strong>${survival.toFixed(1)}s</strong>`;
+        `Score: <strong>${finalScore}</strong> &nbsp;|&nbsp; Coins Earned: <strong>+${runCoins}</strong><br>` +
+        `AI Read: <strong>${playerStyle}</strong> &nbsp;|&nbsp; Peak Adapt: <strong>${adapt.toFixed(1)}x</strong><br>` +
+        `Grazes: <strong>${grazeCount}</strong> &nbsp;|&nbsp; Cells: <strong>${cellsCount}</strong> &nbsp;|&nbsp; Time: <strong>${survival.toFixed(1)}s</strong>`;
 
       playBtn.textContent = "PLAY AGAIN";
       overlay.classList.add("visible");
     }
 
     function triggerDash() {
-      if (mode !== "playing" || dashTimer > 0 || dashCharge < 35) return;
-      dashCharge -= 35;
-      dashTimer = 0.16;
-      invulnTimer = Math.max(invulnTimer, 0.22);
+      if (mode !== "playing" || dashTimer > 0) return;
+      const cost = hasAbility("overdrive") ? 26 : 35;
+      if (dashCharge < cost) return;
+      dashCharge -= cost;
+      dashTimer = hasAbility("overdrive") ? 0.19 : 0.15;
+      invulnTimer = Math.max(invulnTimer, dashTimer + 0.06);
       dashUses += 1;
       shakeTimer = Math.max(shakeTimer, 0.08);
       shakeMag = Math.max(shakeMag, 4);
-      sfx(340, 0.09, "square", 0.05, 880);
-      burst(player.x, player.y, getActiveSkin().trail, 10, 140);
+      sfx(350, 0.09, "square", 0.05, 920);
+      burst(player.x, player.y, getSkin().trail, 11, 150);
     }
 
     playBtn.addEventListener("click", () => {
@@ -617,11 +841,9 @@
         startRun();
         return;
       }
-
       keys.add(k);
-
       if (k === "shift") triggerDash();
-      if (k === " " && mode === "playing" && focus >= 18) focusOn = true;
+      if (k === " " && mode === "playing" && focus >= 15) focusOn = true;
     });
 
     window.addEventListener("keyup", (e) => {
@@ -641,7 +863,7 @@
     canvas.addEventListener("mousedown", (e) => {
       if (mode !== "playing") return;
       if (e.button === 0) triggerDash();
-      else if (e.button === 2 && focus >= 18) focusOn = true;
+      else if (e.button === 2 && focus >= 15) focusOn = true;
     });
 
     window.addEventListener("mouseup", (e) => {
@@ -649,41 +871,22 @@
     });
 
     function detectPlaystyle(dt) {
-      const nearWall =
-        player.x < 95 || player.x > W - 95 || player.y < 85 || player.y > H - 85;
+      const nearWall = player.x < 95 || player.x > W - 95 || player.y < 85 || player.y > H - 85;
       if (nearWall) cornerTime += dt;
-
       const avgSpeed = survival > 0.5 ? moveDistance / survival : 0;
-      if (cornerTime > survival * 0.42 && survival > 3) {
-        playerStyle = "CAUTIOUS";
-      } else if (avgSpeed > 250 || dashUses / Math.max(1, survival) > 0.35) {
-        playerStyle = "AGGRESSIVE";
-      } else {
-        playerStyle = "BALANCED";
-      }
+      if (cornerTime > survival * 0.42 && survival > 3) playerStyle = "CAUTIOUS";
+      else if (avgSpeed > 250 || dashUses / Math.max(1, survival) > 0.35) playerStyle = "AGGRESSIVE";
+      else playerStyle = "BALANCED";
       styleEl.textContent = playerStyle;
     }
 
     function updateAdaptiveEngine(dt) {
       detectPlaystyle(dt);
-
-      let styleBias = 0;
-      if (playerStyle === "AGGRESSIVE") styleBias = 0.16;
-      else if (playerStyle === "CAUTIOUS") styleBias = -0.06;
-
+      const styleBias = playerStyle === "AGGRESSIVE" ? 0.16 : playerStyle === "CAUTIOUS" ? -0.06 : 0;
       const desiredAdapt = Math.min(
-        2.85,
-        Math.max(
-          0.85,
-          1.0 +
-            survival * 0.032 +
-            cellsCount * 0.014 +
-            grazeCount * 0.02 +
-            styleBias -
-            (focusOn ? 0.14 : 0)
-        )
+        2.9,
+        Math.max(0.85, 1.0 + survival * 0.032 + cellsCount * 0.014 + grazeCount * 0.02 + styleBias - (focusOn ? 0.14 : 0))
       );
-
       adapt += (desiredAdapt - adapt) * Math.min(1, dt * 2.1);
     }
 
@@ -691,14 +894,13 @@
       const roll = Math.random();
       const waveChance = Math.min(0.45, Math.max(0, (adapt - 1.2) * 0.28));
       const isWave = adapt > 1.25 && roll < waveChance;
-
-      // If player is cautious/hugging edges, occasionally place a targeted threat toward open center/lane
       const targeted = playerStyle === "CAUTIOUS" && Math.random() < 0.35;
-      const h = isWave ? 34 : 24 + Math.random() * 44;
+
+      const h = isWave ? 34 : 24 + Math.random() * 42;
       const w = isWave ? 26 : 20 + Math.random() * 18;
       const y = targeted
         ? Math.max(24, Math.min(H - h - 24, player.y - h * 0.5 + (Math.random() - 0.5) * 70))
-        : Math.max(16, Math.min(H - h - 16, Math.random() * (H - h)));
+        : Math.max(18, Math.min(H - h - 18, Math.random() * (H - h)));
 
       const speedBoost = playerStyle === "AGGRESSIVE" ? 1.12 : 1.0;
       const vx = (235 + Math.random() * 95) * adapt * speedBoost;
@@ -718,18 +920,24 @@
     }
 
     function spawnCell() {
-      // Cautious players get tempting cells slightly further out; aggressive players get high-risk/high-reward paths
       const risky = playerStyle === "CAUTIOUS" && Math.random() < 0.45;
-      const y = risky
-        ? 95 + Math.random() * (H - 190)
-        : 45 + Math.random() * (H - 90);
-
+      const y = risky ? 95 + Math.random() * (H - 190) : 48 + Math.random() * (H - 96);
       cells.push({
         x: W + 20,
         y,
         r: 8.5,
         vx: 195 * Math.max(0.9, adapt * 0.86),
         pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnCoin(x = W + 20, y = 55 + Math.random() * (H - 110), vx = 210) {
+      coinDrops.push({
+        x,
+        y,
+        r: 7.5,
+        vx,
+        spin: Math.random() * Math.PI * 2
       });
     }
 
@@ -746,17 +954,24 @@
         hitstopTimer = Math.max(0, hitstopTimer - dt);
         return;
       }
-
-      if (shakeTimer > 0) {
-        shakeTimer = Math.max(0, shakeTimer - dt);
-      }
-
+      if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
       if (mode !== "playing") return;
 
       survival += dt;
       updateAdaptiveEngine(dt);
 
-      // Combo decay timer
+      // Coin Surge event
+      if (survival >= nextSurgeAt && surgeTimer <= 0) {
+        surgeTimer = 4.2;
+        nextSurgeAt = survival + 15;
+        surgeBanner.classList.add("show");
+        sfx(660, 0.14, "triangle", 0.08, 990);
+      }
+      if (surgeTimer > 0) {
+        surgeTimer = Math.max(0, surgeTimer - dt);
+        if (surgeTimer === 0) surgeBanner.classList.remove("show");
+      }
+
       if (combo > 1.0) {
         comboTimer -= dt;
         if (comboTimer <= 0) {
@@ -765,20 +980,19 @@
         }
       }
 
-      // Focus & Dash energy management
+      const chronoOn = hasAbility("chrono");
       let worldScale = 1.0;
       if (focusOn && focus > 0) {
-        worldScale = 0.5;
-        focus = Math.max(0, focus - 36 * dt);
+        worldScale = chronoOn ? 0.42 : 0.52;
+        focus = Math.max(0, focus - (chronoOn ? 27 : 36) * dt);
         if (focus === 0) focusOn = false;
       } else {
-        focus = Math.min(100, focus + 12.5 * dt);
+        focus = Math.min(100, focus + (chronoOn ? 15 : 12.5) * dt);
       }
 
-      dashCharge = Math.min(100, dashCharge + 24 * dt);
+      dashCharge = Math.min(100, dashCharge + (hasAbility("overdrive") ? 34 : 24) * dt);
       if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
 
-      // Player movement
       const prevX = player.x;
       const prevY = player.y;
 
@@ -789,25 +1003,21 @@
       if (keys.has("w") || keys.has("arrowup")) iy -= 1;
       if (keys.has("s") || keys.has("arrowdown")) iy += 1;
 
-      const dashMult = dashTimer > 0 ? 2.55 : 1.0;
+      const dashMult = dashTimer > 0 ? (hasAbility("overdrive") ? 2.8 : 2.5) : 1.0;
       if (dashTimer > 0) dashTimer = Math.max(0, dashTimer - dt);
 
       if (ix !== 0 || iy !== 0) {
         player.targetX = null;
         player.targetY = null;
         const mag = Math.hypot(ix, iy);
-        player.vx = (ix / mag) * player.speed * dashMult;
-        player.vy = (iy / mag) * player.speed * dashMult;
-        player.x += player.vx * dt;
-        player.y += player.vy * dt;
+        player.x += (ix / mag) * player.speed * dashMult * dt;
+        player.y += (iy / mag) * player.speed * dashMult * dt;
       } else if (player.targetX !== null && player.targetY !== null) {
         const dx = player.targetX - player.x;
         const dy = player.targetY - player.y;
         const dist = Math.hypot(dx, dy);
         const step = player.speed * 1.18 * dashMult * dt;
         if (dist > 2) {
-          player.vx = (dx / dist) * (step / Math.max(0.001, dt));
-          player.vy = (dy / dist) * (step / Math.max(0.001, dt));
           player.x += (dx / dist) * Math.min(dist, step);
           player.y += (dy / dist) * Math.min(dist, step);
         }
@@ -823,12 +1033,10 @@
         if (player.trail[i].life <= 0) player.trail.splice(i, 1);
       }
 
-      // Spawners
       hazardTimer -= dt * worldScale;
       if (hazardTimer <= 0) {
         spawnHazard();
-        const baseInterval = Math.max(0.28, (0.92 - (adapt - 1) * 0.26) / Math.sqrt(adapt));
-        hazardTimer = baseInterval;
+        hazardTimer = Math.max(0.28, (0.92 - (adapt - 1) * 0.26) / Math.sqrt(adapt));
       }
 
       cellTimer -= dt * worldScale;
@@ -837,7 +1045,13 @@
         cellTimer = 1.25 + Math.random() * 0.85;
       }
 
-      // Hazards & Graze/Near-Miss system
+      coinTimer -= dt * worldScale;
+      if (coinTimer <= 0) {
+        spawnCoin(W + 20, 55 + Math.random() * (H - 110), 205 * Math.max(0.95, adapt * 0.88));
+        coinTimer = surgeTimer > 0 ? 0.34 : 1.05 + Math.random() * 0.7;
+      }
+
+      // Hazards
       for (let i = hazards.length - 1; i >= 0; i--) {
         const h = hazards[i];
         h.x -= h.vx * dt * worldScale;
@@ -851,7 +1065,17 @@
         const distSq = (player.x - cx) ** 2 + (player.y - cy) ** 2;
 
         if (distSq < player.r * player.r) {
-          if (invulnTimer <= 0) {
+          if (shieldActive) {
+            shieldActive = false;
+            invulnTimer = 0.8;
+            shakeTimer = 0.22;
+            shakeMag = 7;
+            hazards.splice(i, 1);
+            sfx(260, 0.16, "sawtooth", 0.08, 520);
+            burst(player.x, player.y, "#38bdf8", 18, 210);
+            addPopup(player.x, player.y - 16, "SHIELD SAVED!", "#7dd3fc");
+            continue;
+          } else if (invulnTimer <= 0) {
             finishRun();
             return;
           }
@@ -864,11 +1088,13 @@
             grazeCount += 1;
             combo = Math.min(5.0, +(combo + 0.2).toFixed(1));
             comboTimer = 3.2;
-            focus = Math.min(100, focus + 9);
+            focus = Math.min(100, focus + 10);
             const pts = Math.round(30 * adapt * combo);
+            const bonusCoins = surgeTimer > 0 ? 2 : 1;
             score += pts;
+            runCoins += bonusCoins;
             sfx(740 + Math.min(400, combo * 80), 0.065, "sine", 0.065);
-            addPopup(player.x, player.y - 16, `GRAZE +${pts}`, "#fde047");
+            addPopup(player.x, player.y - 16, `GRAZE +${pts} +${bonusCoins}C`, "#fde047");
           }
         }
 
@@ -878,11 +1104,24 @@
         }
       }
 
-      // Energy cells
+      const magnetOn = hasAbility("magnet");
+      const magnetRadius = magnetOn ? 185 : 0;
+
+      // Cells
       for (let i = cells.length - 1; i >= 0; i--) {
         const c = cells[i];
-        c.x -= c.vx * dt * worldScale;
         c.pulse += dt * 6;
+
+        if (magnetOn) {
+          const dx = player.x - c.x;
+          const dy = player.y - c.y;
+          const d = Math.hypot(dx, dy);
+          if (d < magnetRadius && d > 1) {
+            c.x += (dx / d) * 340 * dt;
+            c.y += (dy / d) * 340 * dt;
+          }
+        }
+        c.x -= c.vx * dt * worldScale;
 
         if (Math.hypot(player.x - c.x, player.y - c.y) < player.r + c.r + 2) {
           cells.splice(i, 1);
@@ -898,11 +1137,38 @@
           addPopup(c.x, c.y - 12, `+${pts}`, "#4ade80");
           continue;
         }
-
         if (c.x < -25) cells.splice(i, 1);
       }
 
-      // Particles & floating popups
+      // Coins
+      for (let i = coinDrops.length - 1; i >= 0; i--) {
+        const cn = coinDrops[i];
+        cn.spin += dt * 8;
+
+        if (magnetOn) {
+          const dx = player.x - cn.x;
+          const dy = player.y - cn.y;
+          const d = Math.hypot(dx, dy);
+          if (d < magnetRadius && d > 1) {
+            cn.x += (dx / d) * 370 * dt;
+            cn.y += (dy / d) * 370 * dt;
+          }
+        }
+        cn.x -= cn.vx * dt * worldScale;
+
+        if (Math.hypot(player.x - cn.x, player.y - cn.y) < player.r + cn.r + 3) {
+          coinDrops.splice(i, 1);
+          const gain = surgeTimer > 0 ? 2 : 1;
+          runCoins += gain;
+          score += Math.round(25 * combo);
+          sfx(980, 0.075, "sine", 0.07, 1320);
+          burst(cn.x, cn.y, "#facc15", 8, 120);
+          addPopup(cn.x, cn.y - 12, `+${gain} COIN`, "#facc15");
+          continue;
+        }
+        if (cn.x < -25) coinDrops.splice(i, 1);
+      }
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
@@ -920,6 +1186,7 @@
 
       score += dt * 14 * adapt * combo;
       scoreEl.textContent = String(Math.floor(score));
+      coinsEl.textContent = String(runCoins);
       comboEl.textContent = `x${combo.toFixed(1)}`;
       adaptEl.textContent = `${adapt.toFixed(1)}x`;
 
@@ -934,12 +1201,9 @@
       ctx.save();
 
       if (shakeTimer > 0) {
-        const sx = (Math.random() - 0.5) * shakeMag * 2;
-        const sy = (Math.random() - 0.5) * shakeMag * 2;
-        ctx.translate(sx, sy);
+        ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
       }
 
-      // Subtle starfield
       for (const s of stars) {
         ctx.fillStyle = `rgba(170, 205, 255, ${s.a})`;
         ctx.beginPath();
@@ -947,8 +1211,7 @@
         ctx.fill();
       }
 
-      // Subtle reference grid
-      ctx.strokeStyle = "rgba(120, 175, 255, 0.045)";
+      ctx.strokeStyle = surgeTimer > 0 ? "rgba(250, 204, 21, 0.08)" : "rgba(120, 175, 255, 0.045)";
       ctx.lineWidth = 1;
       for (let x = 0; x <= W; x += 48) {
         ctx.beginPath();
@@ -963,24 +1226,47 @@
         ctx.stroke();
       }
 
-      // Focus slow-mo tint
       if (focusOn) {
-        ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.065)";
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Energy cells
+      // Magnet radius ring
+      if (hasAbility("magnet") && mode === "playing") {
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.14)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, 185, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Cells
       for (const c of cells) {
-        const glowR = c.r + 4 + Math.sin(c.pulse) * 2;
         ctx.fillStyle = "rgba(74, 222, 128, 0.2)";
         ctx.beginPath();
-        ctx.arc(c.x, c.y, glowR, 0, Math.PI * 2);
+        ctx.arc(c.x, c.y, c.r + 4 + Math.sin(c.pulse) * 2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#4ade80";
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // Coins
+      for (const cn of coinDrops) {
+        const scaleX = Math.max(0.35, Math.abs(Math.cos(cn.spin)));
+        ctx.save();
+        ctx.translate(cn.x, cn.y);
+        ctx.scale(scaleX, 1);
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(0, 0, cn.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
       }
 
       // Hazards
@@ -990,25 +1276,19 @@
         ctx.beginPath();
         ctx.roundRect(h.x, h.y, h.w, h.h, 6);
         ctx.fill();
-
-        ctx.strokeStyle = isWave ? "rgba(255, 228, 230, 0.45)" : "rgba(255, 237, 213, 0.35)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
       }
 
-      // Player trail
-      const skin = getActiveSkin();
+      // Player trail & core
+      const skin = getSkin();
       for (const t of player.trail) {
-        const alpha = Math.max(0, t.life / 0.22) * 0.45;
+        ctx.globalAlpha = Math.max(0, t.life / 0.22) * 0.45;
         ctx.fillStyle = skin.trail;
-        ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.arc(t.x, t.y, player.r * (0.55 + 0.45 * (t.life / 0.22)), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
 
-      // Player core
       ctx.fillStyle = focusOn ? "#fde047" : skin.color;
       ctx.beginPath();
       ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
@@ -1018,7 +1298,15 @@
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
 
-      // Particles
+      // Active Shield ring
+      if (shieldActive) {
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.r + 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       for (const p of particles) {
         ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
         ctx.fillStyle = p.color;
@@ -1028,7 +1316,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // Popups
       ctx.font = "700 12px system-ui, sans-serif";
       ctx.textAlign = "center";
       for (const u of popups) {
